@@ -26,7 +26,7 @@ export const owner = {
     "Artificial Intelligence & Machine Learning",
     "Generative AI & LLMs",
     "Agentic AI",
-    "Data Analysis & Data Engineering"
+    "Data Analysis & Data Engineering",
     "Deep Learning",
     "Intelligent Automation",
     "MLOps",
