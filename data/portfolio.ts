@@ -9,21 +9,44 @@ export const owner = {
   // TODO(owner) Confirm the shared resume opens publicly and points to the current PDF.
   resume:
     "https://drive.google.com/file/d/1FVb4j5cexMBiuKFYNg3adzIUQxdr_0bG/view?usp=sharing",
-  role: "Python Backend Developer",
-  // TODO(owner) Confirm current availability.
+  role: "AI/ML & Python Backend Developer",
+
   availability: "Open to opportunities",
+  
   pitch:
-    "I build REST APIs, train machine learning models, and automate tasks with AI agents.",
-  bio: "I’m Kush, a computer science student at Manipal University Jaipur. I’m specializing in AI and machine learning and expect to graduate in 2027.",
+    "Building intelligent systems through machine learning, generative AI, and backend engineering.",
+  
+  bio:
+    "I’m Kush, a developer passionate about Artificial Intelligence, software engineering, and solving real-world problems through technology. I enjoy building intelligent applications, exploring emerging technologies, and transforming ideas into practical software solutions.",
+  
   focus:
-    "During my AI & ML internship at the Indian Institute of Computing and Technology, I trained text classifiers to flag fake news and phishing emails. I’m now building AI agents to automate routine tasks.",
+    "Currently exploring agentic AI, LLM-powered applications, intelligent automation, and end-to-end machine learning systems, with a focus on model integration, backend architecture, and MLOps.",
+  
   interests: [
-    "AI automation",
-    "Generative AI",
-    "Natural language processing",
-    "Backend development",
+    "Artificial Intelligence & Machine Learning",
+    "Generative AI & LLMs",
+    "Agentic AI",
+    "Data Analysis & Data Engineering"
+    "Deep Learning",
+    "Intelligent Automation",
+    "MLOps",
+    "Backend Engineering",
+    "Open Source"
   ],
-  skills: ["Python", "FastAPI", "SQL", "scikit-learn", "Docker"],
+  
+  skills: [
+    "Python",
+    "C++",
+    "SQL",
+    "TensorFlow",
+    "Keras",
+    "scikit-learn",
+    "Data Visualisation",
+    "FastAPI",
+    "REST APIs",
+    "Docker",
+    "Git & GitHub"
+  ],
   socials: {
     GitHub: github,
     LinkedIn: "https://www.linkedin.com/in/kush-jain-98bb65297",
