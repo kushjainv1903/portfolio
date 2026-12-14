@@ -1,25 +1,32 @@
 "use client";
 import { useRef, useState, useEffect } from "react";
 import { ArrowUpRight, Plus, X } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useAnimate } from "framer-motion/mini";
 import { sections, copy } from "@/data/portfolio";
 
 export function Menu() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const reduce = useReducedMotion();
+  const [nav, animate] = useAnimate<HTMLElement>();
+  const reduce = () =>
+    matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.hasAttribute("data-paused");
   useEffect(() => {
-    if (open) dialog.current?.showModal();
-  }, [open]);
+    if (!open) return;
+    dialog.current?.showModal();
+    if (nav.current && !reduce())
+      animate(
+        nav.current,
+        { opacity: [0, 1], transform: ["translateY(-12px)", "translateY(0)"] },
+        { duration: 0.22 },
+      );
+  }, [open, animate, nav]);
   function jump(id: string) {
     dialog.current?.close();
     const target = document.getElementById(id);
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({
-      behavior:
-        reduce || document.documentElement.hasAttribute("data-paused")
-          ? "instant"
-          : "smooth",
+      behavior: reduce() ? "instant" : "smooth",
     });
     history.pushState(null, "", "#" + id);
   }
@@ -61,11 +68,7 @@ export function Menu() {
         }}
       >
         {open && (
-          <motion.nav
-            initial={reduce ? false : { opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.22 }}
-          >
+          <nav ref={nav}>
             <div className="flex items-center justify-between pl-4">
               <span className="label">{copy.navigation}</span>
               <button
@@ -90,7 +93,7 @@ export function Menu() {
                 <ArrowUpRight size={18} className="ml-auto" />
               </a>
             ))}
-          </motion.nav>
+          </nav>
         )}
       </dialog>
     </>

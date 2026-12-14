@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { activity as a, github, handle } from "@/data/portfolio";
 import { stats, dateLabel, type Snapshot } from "@/lib/github";
 import { Section } from "@/components/ui/section";
-import { Heatmap } from "@/components/ui/heatmap";
+import { ActivityCalendar } from "@/components/ui/activity-calendar";
 import { RepoMeta } from "@/components/ui/repo-meta";
 import { Freshness } from "@/components/ui/freshness";
 
@@ -62,7 +62,7 @@ function Content({ data }: { data: Snapshot }) {
             </div>
           ))}
         </dl>
-        <Heatmap counts={data.counts} start={data.start} />
+        <ActivityCalendar counts={data.counts} start={data.start} />
       </div>
       <Languages languages={data.languages} />
       <h3 className="mt-12 mb-6 text-2xl font-bold">{a.popular}</h3>

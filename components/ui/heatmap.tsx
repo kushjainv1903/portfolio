@@ -2,6 +2,12 @@
 import { useState } from "react";
 import { activity as a } from "@/data/portfolio";
 import { DAY, iso, dateLabel } from "@/lib/github";
+const monthFormatter = new Intl.DateTimeFormat("en-GB", {
+  month: "short",
+  timeZone: "UTC",
+});
+const month = (isoDate: string) =>
+  monthFormatter.format(new Date(isoDate)).slice(0, 3);
 export function Heatmap({
   start,
   counts,
@@ -72,13 +78,8 @@ export function Heatmap({
             >
               {Array.from({ length: size }, (_, j) => {
                 const index = (j + col) * 7 - offset;
-                const label = dateLabel(date(index + 6), {
-                  month: "short",
-                }).slice(0, 3);
-                const show =
-                  j < size - 2 &&
-                  label !==
-                    dateLabel(date(index - 1), { month: "short" }).slice(0, 3);
+                const label = month(date(index + 6));
+                const show = j < size - 2 && label !== month(date(index - 1));
                 return (
                   <span className="month" key={j} style={{ gridColumn: j + 1 }}>
                     {show ? label : null}

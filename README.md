@@ -27,6 +27,8 @@ pnpm start
 
 Run mobile Lighthouse against the production build in a clean browser. Test navigation with Tab, Shift+Tab, Enter and Escape. Check both touch and reduced-motion modes, interact with the previews, test heatmap arrows, and verify the booking page with the embed unavailable.
 
+For a repeatable Linux check, open [Portfolio quality](https://github.com/kushjainv1903/portfolio/actions/workflows/quality.yml) and choose **Run workflow → main**. This manual job runs the tests, lint, type check, production build and mobile Lighthouse. It saves HTML and JSON reports with the run and fails if any category scores below 90.
+
 ## Edit content
 
 [Portfolio data](data/portfolio.ts) contains the owner profile, social URLs, section names, project descriptions and UI copy. Review each `TODO(owner)` before publishing.

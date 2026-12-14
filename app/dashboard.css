@@ -1,3 +1,11 @@
+.activityCalendar {
+  min-height: calc(22vw + 176px);
+}
+@media (min-width: 800px) {
+  .activityCalendar {
+    min-height: calc(min(11vw, 158px) + 116px);
+  }
+}
 .calendarGrid {
   display: grid;
   gap: 18px;
