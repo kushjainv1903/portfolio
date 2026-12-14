@@ -1,0 +1,73 @@
+.calendarGrid {
+  display: grid;
+  gap: 18px;
+  --gap: clamp(2px, 0.25vw, 4px);
+}
+.heatHalf {
+  display: grid;
+  grid-template-rows: 22px repeat(7, auto);
+  grid-auto-flow: column;
+  gap: var(--gap);
+}
+.month {
+  grid-row: 1;
+  white-space: nowrap;
+  color: var(--color-muted);
+  font: 12px var(--font-mono);
+}
+.heatHalf .day {
+  width: 100%;
+}
+.day {
+  background: #282538;
+  border-radius: 3px;
+  aspect-ratio: 1;
+  display: block;
+  cursor: crosshair;
+}
+.day[data-intensity="1"] {
+  background: #563592;
+}
+.day[data-intensity="2"] {
+  background: #814fd9;
+}
+.day[data-intensity="3"] {
+  background: #aa70ff;
+}
+.day[data-intensity="4"] {
+  background: #e3c4ff;
+}
+.day[data-active="true"] {
+  outline: 1px solid white;
+  outline-offset: 1px;
+}
+.langGrid {
+  display: grid;
+  gap: 18px 32px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.language {
+  font-size: 0.95rem;
+}
+.language > div + div {
+  margin-top: 9px;
+  height: 6px;
+  border-radius: 9px;
+  background: #292537;
+  overflow: hidden;
+}
+.language > div + div > div {
+  height: 100%;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #7746dc, #cfabff);
+  min-width: 2px;
+}
+.repo {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 800px) {
+  .calendarGrid {
+    grid-template-columns: 27fr 26fr;
+    gap: var(--gap);
+  }
+}

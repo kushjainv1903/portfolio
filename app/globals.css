@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@theme {
+  --color-ink: #07070b;
+  --color-accent: #ba99ff;
+  --color-muted: #b9b7c8;
+  --color-edge: #ffffff21;
+  --font-sans: "Manrope Variable", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, monospace;
+}
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+}
+body {
+  background: var(--color-ink);
+  color: #faf9ff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 3px solid #d0baff;
+  outline-offset: 5px;
+}
+[tabindex="-1"]:focus {
+  outline: none;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+::selection {
+  background: #7544df;
+  color: white;
+}
+.wrap {
+  width: min(84%, 1220px);
+  margin-inline: auto;
+}
+h2 {
+  font-size: clamp(2.25rem, 4.4vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+}
+.label {
+  font: 500 0.76rem/1.6 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--color-accent);
+}
+.skip {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 60;
+  background: #21183c;
+  padding: 12px;
+}
+.skip:focus {
+  top: 1rem;
+}
+.menuButton,
+.circle {
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff40;
+  background: #100e1b99;
+  backdrop-filter: blur(14px);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.menuButton {
+  position: fixed;
+  top: clamp(20px, 4vh, 44px);
+  right: max(6%, (100vw - 1360px)/2);
+  z-index: 40;
+}
+.menuButton:hover,
+.circle:hover {
+  background: #5828ae;
+  border-color: #bc9aff;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  background: transparent;
+  position: fixed;
+  margin: 0;
+  inset: 0 0 0 auto;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  height: 100%;
+  padding: 16px;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #03020aab;
+  backdrop-filter: blur(8px);
+}
+dialog nav {
+  margin-left: auto;
+  max-width: 390px;
+  padding: 12px;
+  background: #100e19;
+  border: 1px solid var(--color-edge);
+  border-radius: 24px;
+}
+dialog a {
+  padding: clamp(12px, 2.1vh, 22px) 16px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-radius: 12px;
+}
+dialog a:hover,
+dialog a:focus-visible {
+  background: #241b36;
+}
+@media (max-width: 720px) {
+  .wrap {
+    width: 88%;
+  }
+  .menuButton {
+    width: 44px;
+    height: 44px;
+  }
+}
+[data-paused] {
+  scroll-behavior: auto;
+}
+[data-paused] *,
+[data-paused] *::before,
+[data-paused] *::after {
+  transition: none !important;
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

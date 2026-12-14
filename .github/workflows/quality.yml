@@ -1,0 +1,57 @@
+name: Portfolio quality
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install from lockfile
+        run: |
+          npm install --global pnpm@10.18.0
+          pnpm install --frozen-lockfile
+      - name: Check code and build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+        run: |
+          pnpm test
+          pnpm lint
+          pnpm typecheck
+          pnpm build
+      - name: Run mobile Lighthouse
+        run: |
+          pnpm start > "$RUNNER_TEMP/server.log" 2>&1 &
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3000/ -o /dev/null
+          npx --yes lighthouse@13.8.0 http://localhost:3000/ --chrome-flags="--headless --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path=./mobile --quiet
+      - name: Enforce mobile targets
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync, appendFileSync } from "node:fs";
+          const report = JSON.parse(readFileSync("mobile.report.json","utf8"));
+          for (const category of Object.values(report.categories)) {
+            const score = Math.round(category.score * 100);
+            const result = category.title + " " + score;
+            console.log(result);
+            appendFileSync(process.env.GITHUB_STEP_SUMMARY, "- " + result + "\n");
+            if (score < 90) process.exitCode = 1;
+          }
+          for (const id of ["first-contentful-paint","largest-contentful-paint","speed-index","total-blocking-time","cumulative-layout-shift"]) {
+            console.log(id,report.audits[id].displayValue);
+          }
+          JS
+      - name: Save Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-lighthouse
+          path: mobile.report.*
+          if-no-files-found: warn

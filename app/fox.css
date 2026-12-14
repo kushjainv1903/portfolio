@@ -1,0 +1,61 @@
+.fox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 36px;
+  pointer-events: none;
+  visibility: hidden;
+  z-index: 45;
+  will-change: transform;
+  overflow: visible;
+}
+.fox .spark,
+.fox .sleep {
+  display: none;
+}
+.fox[data-state="jump"] .spark,
+.fox[data-state="sleep"] .sleep {
+  display: block;
+}
+.fox[data-state="sleep"] .animal {
+  transform: translateY(6px) scaleY(0.85);
+}
+.fox[data-state="sleep"] .paws,
+.fox[data-state="sleep"] .eyes {
+  display: none;
+}
+.fox[data-state="sleep"] .head {
+  animation: none;
+  transform: translate(-3px, 5px);
+}
+.fox[data-state="sleep"] .tail {
+  animation: none;
+  transform: rotate(-32deg);
+}
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .fox {
+    display: none;
+  }
+}
+.fox .closed {
+  display: none;
+}
+.fox[data-state="sleep"] .closed {
+  display: block;
+}
+.fox[data-state="idle"] {
+  animation: breathe 1.4s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  to {
+    translate: 0 -1.5px;
+  }
+}
+.fox[data-state="run"] .tail {
+  transform-origin: 19px 22px;
+  transform: rotate(-15deg);
+}
+.fox[data-state="sleep"] .tail {
+  transform-origin: 19px 22px;
+}

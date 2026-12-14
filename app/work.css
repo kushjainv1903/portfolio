@@ -1,0 +1,64 @@
+.project {
+  display: grid;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+.screen {
+  position: relative;
+  aspect-ratio: 1.35;
+  border-radius: 15px;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 60% 90%,
+    #59329b,
+    #251742 70%,
+    #191527
+  );
+}
+.screen img {
+  padding: 6%;
+  filter: drop-shadow(0 14px 22px #03030780);
+}
+.project:nth-child(2) .screen {
+  background: radial-gradient(ellipse at 30% 30%, #2d5374, #141927);
+}
+.project:nth-child(3) .screen {
+  background: radial-gradient(ellipse at 60% 80%, #74406b, #23192d);
+}
+.project:nth-child(3) img {
+  padding: 3%;
+}
+.project .btn {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 0.875rem;
+}
+.demo[open] {
+  display: flex;
+}
+.demo input {
+  display: block;
+  width: 100%;
+  margin: 16px 0;
+  accent-color: #ae83ff;
+}
+.demo output {
+  display: block;
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--color-accent);
+  margin: 16px 0;
+}
+@media (min-width: 800px) {
+  .project {
+    grid-template-columns: 1fr 1fr;
+  }
+  .project:nth-child(even) .screen {
+    order: 2;
+  }
+  .screen {
+    min-height: 340px;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
