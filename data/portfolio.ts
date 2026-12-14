@@ -9,18 +9,21 @@ export const owner = {
   // TODO(owner) Confirm the shared resume opens publicly and points to the current PDF.
   resume:
     "https://drive.google.com/file/d/1FVb4j5cexMBiuKFYNg3adzIUQxdr_0bG/view?usp=sharing",
-  // TODO(owner) Confirm the role, availability and pitch.
-  role: "Full-stack Developer",
+  role: "Python Backend Developer",
+  // TODO(owner) Confirm current availability.
   availability: "Open to opportunities",
   pitch:
-    "I build web apps, APIs, and mobile tools that make everyday tasks simpler.",
-  // TODO(owner) Personalize the bio and interests.
-  bio: "I’m Kush, a developer who likes turning a messy problem into a small, useful tool. My projects range from a study planner to a bug tracker and an AR measuring app.",
+    "I build REST APIs, train machine learning models, and automate tasks with AI agents.",
+  bio: "I’m Kush, a computer science student at Manipal University Jaipur. I’m specializing in AI and machine learning and expect to graduate in 2027.",
   focus:
-    "I work across the interface and the API, from modelling the data to designing what happens when someone taps a button.",
-  interests: ["Developer tools", "Learning technology", "Augmented reality"],
-  // TODO(owner) Verify the skills and stack against your experience.
-  skills: ["Python", "JavaScript", "React", "Node.js", "Kotlin"],
+    "During my AI & ML internship at the Indian Institute of Computing and Technology, I trained text classifiers to flag fake news and phishing emails. I’m now building AI agents to automate routine tasks.",
+  interests: [
+    "AI automation",
+    "Generative AI",
+    "Natural language processing",
+    "Backend development",
+  ],
+  skills: ["Python", "FastAPI", "SQL", "scikit-learn", "Docker"],
   socials: {
     GitHub: github,
     LinkedIn: "https://www.linkedin.com/in/kush-jain-98bb65297",
@@ -51,40 +54,48 @@ export const copy = {
   play: "Resume motion",
   interests: "Interests",
   skills: "Core skills",
-  built: "Built with",
+  certifications: "Certifications",
+  built: "This site was built with",
   top: "Back to top",
 };
 export const stack = [
   [
+    "Python backend",
+    "My study plan API uses FastAPI and Pydantic. I check its behavior with 133 unit and integration tests.",
+    ["FastAPI", "Pydantic", "Pytest"],
+  ],
+  [
+    "Machine learning",
+    "I used TF-IDF and scikit-learn to turn email text into features for a phishing classifier.",
+    ["scikit-learn", "TensorFlow", "Keras"],
+  ],
+  [
+    "Data analysis",
+    "I clean tabular data, compare trends and plot results to see where a model makes mistakes.",
+    ["pandas", "NumPy", "Matplotlib"],
+  ],
+  [
+    "Cloud & DevOps",
+    "I package APIs with Docker and track changes in Git. My AWS certification covers cloud fundamentals.",
+    ["AWS", "Docker", "Git"],
+  ],
+  [
+    "Databases",
+    "I studied SQL and relational databases in coursework and used MongoDB to store bug reports in PatchLog.",
+    ["SQL", "MySQL", "MongoDB"],
+  ],
+  [
     "Languages",
-    "Write API logic, browser features and native Android code.",
-    ["Python", "JavaScript", "Kotlin"],
+    "I use Python for APIs and model training, and C and C++ for data structures and algorithms.",
+    ["Python", "C", "C++"],
   ],
-  [
-    "Frontend",
-    "Build interactive views and responsive dashboards.",
-    ["React", "Vite", "Tailwind CSS"],
-  ],
-  [
-    "Backend",
-    "Expose study plans and manage bug reports through REST APIs.",
-    ["Node.js", "Express", "FastAPI"],
-  ],
-  [
-    "Data/AI",
-    "Store project data and validate learning signals for rule-based recommendations.",
-    ["MongoDB", "Mongoose", "Pydantic"],
-  ],
-  [
-    "Cloud/DevOps",
-    "Package services and automate repeatable checks.",
-    ["Docker", "GitHub Actions"],
-  ],
-  [
-    "Tools",
-    "Track changes, test endpoints and build Android apps.",
-    ["Git", "Pytest", "Android Studio"],
-  ],
+] as const;
+
+export const certifications = [
+  ["AWS", "AWS Certified Cloud Practitioner"],
+  ["Oracle", "Agentic AI Foundations Associate"],
+  ["Kaggle", "Pandas & Data Visualization"],
+  ["NPTEL · IIT Ropar", "Deep Learning — Elite + Gold (90%)"],
 ] as const;
 export const built = [
   "Next.js 15",
@@ -164,8 +175,8 @@ export const projects = [
     problem: "Bug reports get scattered across notes and chats.",
     impact:
       "A local dashboard keeps priorities, reproduction steps and fixes together.",
-    role: "Full-stack developer",
-    tags: ["React", "Express", "MongoDB"],
+    role: "Developer",
+    tags: ["MongoDB", "REST APIs", "Docker"],
     live: "",
   },
   {
@@ -177,7 +188,7 @@ export const projects = [
     impact:
       "Pick two points in the camera view to see the distance between them.",
     role: "Android developer",
-    tags: ["Kotlin", "ARCore", "Sceneform"],
+    tags: ["ARCore", "Android Studio"],
     live: "",
   },
 ];

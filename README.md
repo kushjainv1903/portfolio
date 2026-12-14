@@ -34,9 +34,7 @@ For a repeatable Linux check, open [Portfolio quality](https://github.com/kushja
 [Portfolio data](data/portfolio.ts) contains the owner profile, social URLs, section names, project descriptions and UI copy. Review each `TODO(owner)` before publishing.
 
 - Verify the linked Drive PDF remains public and current.
-- Approve the draft role, availability and pitch.
-- Personalize the bio, focus and interests.
-- Confirm the listed skills, stack and descriptions.
+- Confirm current availability. The profile, skills and certifications reflect the linked resume and the owner’s Python backend focus.
 - Confirm each project role. Fill its `live` field only when a public deployment exists. With an empty URL, the button opens a browser example of one documented feature. Examples classify topic accuracy at zero failed attempts, move a sample ticket through its lifecycle and compute distance between 3D points. They do not call a production backend or use the camera.
 
 The portrait at [public/images/kush.png](public/images/kush.png) is the owner-supplied original. Screenshots come from [Learning Recommendation Engine](https://github.com/kushjainv1903/Learning-Recommendation-Engine), [PatchLog](https://github.com/kushjainv1903/PatchLog) and [AR Tape Measure](https://github.com/kushjainv1903/AR-Tape-Measure-Android). [Artwork notes](ARTWORK.md) document the generated background.
