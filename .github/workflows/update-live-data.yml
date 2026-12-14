@@ -1,0 +1,36 @@
+name: Update live data
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: github-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Refresh GitHub data
+        env:
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+        run: node --experimental-strip-types scripts/fetch-github.ts
+      - name: Commit only changed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/live/github.json
+          if ! git diff --cached --quiet -- data/live/github.json; then
+            git commit -m "Refresh GitHub activity" -- data/live/github.json
+            git push origin HEAD:main
+          fi
