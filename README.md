@@ -1,6 +1,6 @@
 # Kush Jain · Developer portfolio
 
-A single-page, statically rendered portfolio built with Next.js 15 App Router, strict TypeScript, Tailwind CSS v4 and pnpm. The page includes a keyboard-accessible section menu, interactive portrait, three project previews, a commit heatmap and inline Cal.com scheduling.
+A single-page, statically rendered portfolio built with Next.js 15 App Router, strict TypeScript, Tailwind CSS v4 and pnpm. The page includes a keyboard-accessible section menu, interactive portrait, three project previews, a GitHub contribution calendar and inline Cal.com scheduling.
 
 ## Local development
 
@@ -34,7 +34,7 @@ For a repeatable Linux check, open [Portfolio quality](https://github.com/kushja
 [Portfolio data](data/portfolio.ts) contains the owner profile, social URLs, section names, project descriptions and UI copy. Review each `TODO(owner)` before publishing.
 
 - Verify the linked Drive PDF remains public and current.
-- Confirm current availability. The profile, skills and certifications reflect the linked resume and the owner’s Python backend focus.
+- Confirm current availability. The profile and skills reflect the linked resume and the owner’s Python backend focus.
 - Confirm each project role. Fill its `live` field only when a public deployment exists. With an empty URL, the button opens a browser example of one documented feature. Examples classify topic accuracy at zero failed attempts, move a sample ticket through its lifecycle and compute distance between 3D points. They do not call a production backend or use the camera.
 
 The portrait at [public/images/kush.png](public/images/kush.png) is the owner-supplied original. Screenshots come from [Learning Recommendation Engine](https://github.com/kushjainv1903/Learning-Recommendation-Engine), [PatchLog](https://github.com/kushjainv1903/PatchLog) and [AR Tape Measure](https://github.com/kushjainv1903/AR-Tape-Measure-Android). [Artwork notes](ARTWORK.md) document the generated background.
@@ -56,9 +56,9 @@ The portrait at [public/images/kush.png](public/images/kush.png) is the owner-su
 4. A public repository's schedule can be disabled after 60 days without repository activity. Reopen the workflow under Actions, click **Enable workflow**, then run it manually. See [GitHub's workflow instructions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows).
 5. For an optional local refresh, inject the token through your shell's secret manager and run `pnpm update:github`. The script reads the process environment. Failed HTTP or GraphQL requests, incomplete pagination and invalid data exit nonzero before replacing the last good file.
 
-**Counting rules.** The collector uses the GitHub GraphQL calendar for day boundaries and sums [daily commit contributions](https://docs.github.com/en/graphql/reference/users) across repositories. Pull requests and issues are excluded, so totals may differ from GitHub's profile graph. Private contributions only count if enabled under [Contribution settings → Private contributions](https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/manage-visibility-settings-for-private-contributions-and-achievements) and available as commit counts to the token. Hidden activity with an unknown type is excluded. Only public repository metadata is saved.
+**Counting rules.** The collector uses the [GitHub contribution calendar](https://docs.github.com/en/graphql/reference/users#contributioncalendarday) for daily counts and color levels. Contributions include activity beyond commits. Aggregate private contributions depend on the [profile visibility settings](https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/manage-visibility-settings-for-private-contributions-and-achievements) and token permissions. The snapshot stores no private repository details. The refresh rejects gaps and checks the sum of the daily counts against GitHub’s total.
 
-The rolling year ends on the snapshot's UTC day. The current streak may end yesterday if today is still empty. Ties for busiest day use the most recent date. Languages are weighted by bytes across owned public repositories. Popular repositories sort by stars, latest update, then name. The collector paginates repositories and requests at most 92 days per activity query. It stops on conservative API limits instead of publishing truncated data.
+The calendar follows GitHub’s rolling year and starts each week on Sunday. The current streak can end yesterday when today is still empty. The most recent date wins a tie for busiest day. Language percentages use bytes across owned public repositories, excluding forks. Only featured projects retain individual repository metadata.
 
 ## Deploy on Vercel and connect a .dev domain
 

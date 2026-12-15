@@ -1,81 +1,162 @@
-.activityCalendar {
-  min-height: calc(22vw + 176px);
+#github {
+  padding-block: clamp(56px, 6vw, 90px);
 }
-@media (min-width: 800px) {
-  .activityCalendar {
-    min-height: calc(min(11vw, 158px) + 116px);
-  }
+#github .heading {
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+#github h2 {
+  font-size: clamp(1.8rem, 3.4vw, 3rem);
+  margin-right: auto;
+}
+.githubGrid {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+.githubGrid .panel {
+  padding: clamp(14px, 2vw, 24px);
+  border-radius: 16px;
+}
+.contributions {
+  min-width: 0;
+  width: 100%;
+  max-width: 890px;
+  container-type: inline-size;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+.streaks {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-edge);
+  font-size: 0.82rem;
+}
+.githubGrid:has(details[open]) .contributions {
+  align-self: start;
+}
+.streaks > div,
+.streaks dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.streaks dt {
+  color: var(--color-muted);
+}
+.streaks dd {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.activityCalendar {
+  min-height: calc(13.2cqi + 24px);
 }
 .calendarGrid {
-  display: grid;
-  gap: 18px;
-  --gap: clamp(2px, 0.25vw, 4px);
+  display: flex;
+  gap: 3px;
 }
 .heatHalf {
+  min-width: 0;
   display: grid;
+  position: relative;
   grid-template-rows: 22px repeat(7, auto);
   grid-auto-flow: column;
-  gap: var(--gap);
+  gap: 3px;
 }
 .month {
   grid-row: 1;
-  white-space: nowrap;
   color: var(--color-muted);
-  font: 12px var(--font-mono);
+  font-size: 0.78rem;
 }
 .heatHalf .day {
   width: 100%;
-}
-.day {
-  background: #282538;
-  border-radius: 3px;
-  aspect-ratio: 1;
-  display: block;
   cursor: crosshair;
 }
+.day {
+  background: #1c202a;
+  border-radius: 2px;
+  aspect-ratio: 1;
+  display: block;
+}
 .day[data-intensity="1"] {
-  background: #563592;
+  background: #0e4429;
 }
 .day[data-intensity="2"] {
-  background: #814fd9;
+  background: #006d32;
 }
 .day[data-intensity="3"] {
-  background: #aa70ff;
+  background: #26a641;
 }
 .day[data-intensity="4"] {
-  background: #e3c4ff;
+  background: #39d353;
 }
 .day[data-active="true"] {
   outline: 1px solid white;
   outline-offset: 1px;
 }
+.dayDetail {
+  position: absolute;
+  z-index: 1;
+  transform: translateY(calc(-100% - 6px));
+  width: 210px;
+  text-align: center;
+  padding: 6px 0;
+  font-size: 0.78rem;
+  color: white;
+  background: #292638;
+  box-shadow: 0 3px 10px #0006;
+  border-radius: 6px;
+  pointer-events: none;
+}
 .langGrid {
   display: grid;
-  gap: 18px 32px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  font-size: 0.85rem;
+  gap: 6px 28px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
 }
-.language {
-  font-size: 0.95rem;
+@media (min-width: 1120px) {
+  .githubGrid {
+    grid-template-columns: minmax(0, 2.65fr) minmax(270px, 1fr);
+  }
 }
-.language > div + div {
-  margin-top: 9px;
-  height: 6px;
-  border-radius: 9px;
-  background: #292537;
-  overflow: hidden;
+@media (max-width: 1119px) {
+  #github .heading,
+  .githubGrid {
+    max-width: 890px;
+    margin-inline: auto;
+  }
 }
-.language > div + div > div {
-  height: 100%;
-  border-radius: 9px;
-  background: linear-gradient(90deg, #7746dc, #cfabff);
-  min-width: 2px;
-}
-.repo {
-  overflow-wrap: anywhere;
-}
-@media (min-width: 800px) {
+@container (max-width: 610px) {
+  .streaks > div {
+    flex-direction: column;
+    align-items: start;
+    gap: 2px;
+  }
   .calendarGrid {
-    grid-template-columns: 27fr 26fr;
-    gap: var(--gap);
+    display: grid;
+    gap: 12px;
+  }
+  .heatHalf {
+    gap: 2px;
+    grid-template-rows: 18px repeat(7, auto);
+  }
+  .activityCalendar {
+    min-height: calc(53cqi + 46px);
+  }
+}
+@container (max-width: 405px) {
+  .streaks dt svg {
+    display: none;
+  }
+  .streaks dt, .month {
+    font-size: 0.7rem;
+  }
+  .streaks > div {
+    justify-content: space-between;
   }
 }

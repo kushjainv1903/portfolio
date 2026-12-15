@@ -31,6 +31,9 @@ export function Footer() {
           {copy.resume}
         </a>
       </div>
+      <p className="border-t border-edge pt-6 text-sm text-muted">
+        © 2026 {owner.name}
+      </p>
     </footer>
   );
 }

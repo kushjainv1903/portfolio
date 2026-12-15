@@ -2,7 +2,6 @@ export const DAY = 86_400_000;
 export const iso = (date: number) => new Date(date).toISOString().slice(0, 10);
 export type Repo = {
   name: string;
-  description: string | null;
   language: string | null;
   stars: number;
   updated: string;
@@ -11,6 +10,7 @@ export type Snapshot = {
   asOf: string;
   start: string;
   counts: number[];
+  levels: number[];
   repos: Repo[];
   languages: { name: string; bytes: number }[];
 };
@@ -20,22 +20,29 @@ export function valid(data: Snapshot) {
   if (
     !data ||
     !Array.isArray(data.counts) ||
+    !Array.isArray(data.levels) ||
     !Array.isArray(data.repos) ||
     !Array.isArray(data.languages)
   )
     return false;
   return (
-    [365, 366].includes(data.counts.length) &&
+    // GitHub can include a partial week at the start of the rolling year.
+    data.counts.length >= 365 &&
+    data.counts.length <= 372 &&
     Date.parse(data.asOf) - Date.parse(data.start) ===
       DAY * (data.counts.length - 1) &&
     data.counts.every(natural) &&
+    data.levels.length === data.counts.length &&
+    data.levels.every(
+      (level, i) =>
+        natural(level) && level <= 4 && (level === 0) === (data.counts[i] === 0),
+    ) &&
     data.repos.every(
       (r) =>
         /^[\w.-]+$/.test(r.name) &&
         natural(r.stars) &&
         Number.isFinite(Date.parse(r.updated)) &&
-        (r.language === null || typeof r.language === "string") &&
-        (r.description === null || typeof r.description === "string"),
+        (r.language === null || typeof r.language === "string"),
     ) &&
     data.languages.every((l) => typeof l.name === "string" && natural(l.bytes))
   );

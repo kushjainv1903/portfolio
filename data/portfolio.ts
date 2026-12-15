@@ -77,7 +77,6 @@ export const copy = {
   play: "Resume motion",
   interests: "Interests",
   skills: "Core skills",
-  certifications: "Certifications",
   built: "This site was built with",
   top: "Back to top",
 };
@@ -99,7 +98,7 @@ export const stack = [
   ],
   [
     "Cloud & DevOps",
-    "I package APIs with Docker and track changes in Git. My AWS certification covers cloud fundamentals.",
+    "I package APIs with Docker and track changes in Git.",
     ["AWS", "Docker", "Git"],
   ],
   [
@@ -114,12 +113,6 @@ export const stack = [
   ],
 ] as const;
 
-export const certifications = [
-  ["AWS", "AWS Certified Cloud Practitioner"],
-  ["Oracle", "Agentic AI Foundations Associate"],
-  ["Kaggle", "Pandas & Data Visualization"],
-  ["NPTEL · IIT Ropar", "Deep Learning — Elite + Gold (90%)"],
-] as const;
 export const built = [
   "Next.js 15",
   "TypeScript",
@@ -130,26 +123,19 @@ export const activity = {
   empty:
     "Recent activity isn’t available right now. Visit GitHub for the latest updates.",
   view: "View GitHub profile",
-  stats: [
-    "Total contributions",
-    "Current streak",
-    "Longest streak",
-    "Most active day",
-  ],
+  stats: ["Current streak", "Longest streak", "Most active day"],
   day: "day",
   days: "days",
-  commit: "commit",
-  commits: "commits",
+  contribution: "contribution",
+  contributions: "contributions",
   stars: "stars",
   updated: "Updated",
-  period: "Commit contributions · Last 12 months",
-  languages: "Languages by code size",
-  popular: "Popular repositories",
+  period: "in the last year",
+  languages: "Most used languages",
   less: "Less",
   more: "More",
   none: "—",
-  noDescription: "View repository on GitHub",
-  explore: "Explore commit activity by date",
+  explore: "Explore GitHub contributions by date",
   legend: "Select a day or use the arrow keys to explore activity.",
   showAll: "More languages",
 };

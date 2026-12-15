@@ -1,22 +1,28 @@
 import { mkdir, rename, writeFile, readFile, rm } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
-import { handle } from "../data/portfolio.ts";
+import { handle, projects } from "../data/portfolio.ts";
 import { DAY, iso, valid, type Snapshot, type Repo } from "../lib/github.ts";
 
-type Activity = {
-  contributionCalendar: { weeks: { contributionDays: { date: string }[] }[] };
-  commitContributionsByRepository: {
-    contributions: {
-      pageInfo: { hasNextPage: boolean };
-      nodes: { occurredAt: string; commitCount: number }[];
-    };
-  }[];
+const levels = [
+  "NONE",
+  "FIRST_QUARTILE",
+  "SECOND_QUARTILE",
+  "THIRD_QUARTILE",
+  "FOURTH_QUARTILE",
+];
+type CalendarDay = {
+  date: string;
+  contributionCount: number;
+  contributionLevel: string;
+};
+type Calendar = {
+  totalContributions: number;
+  weeks: { contributionDays: CalendarDay[] }[];
 };
 type Page = {
   pageInfo: { hasNextPage: boolean; endCursor: string | null };
   nodes: {
     name: string;
-    description: string | null;
     stargazerCount: number;
     updatedAt: string;
     primaryLanguage: { name: string } | null;
@@ -51,71 +57,44 @@ async function query<T>(
   return result.data.user;
 }
 
-const calendarQuery = `query($login:String!, $from:DateTime!, $to:DateTime!) {
+const calendarQuery = `query($login:String!) {
  user(login:$login) {
-  contributionsCollection(from:$from,to:$to) {
-   contributionCalendar { weeks { contributionDays { date } } }
-   commitContributionsByRepository(maxRepositories:100) {
-    contributions(first:100) {
-     pageInfo { hasNextPage }
-     nodes { occurredAt commitCount }
-    }
+  contributionsCollection {
+   contributionCalendar {
+    totalContributions
+    weeks { contributionDays { date contributionCount contributionLevel } }
    }
   }
  }
 }`;
 const reposQuery = `query($login:String!, $cursor:String) {
  user(login:$login) {
-  repositories(first:50,after:$cursor,ownerAffiliations:[OWNER],privacy:PUBLIC,orderBy:{field:NAME,direction:ASC}) {
+  repositories(first:50,after:$cursor,ownerAffiliations:[OWNER],privacy:PUBLIC,isFork:false,orderBy:{field:NAME,direction:ASC}) {
    pageInfo {hasNextPage endCursor}
    nodes {
-    name description stargazerCount updatedAt primaryLanguage {name}
+    name stargazerCount updatedAt primaryLanguage {name}
     languages(first:100) {pageInfo {hasNextPage} edges {size node {name}}}
    }
   }
  }
 }`;
 
-export async function collect(
-  token: string,
-  now = new Date(),
-): Promise<Snapshot> {
-  const asOf = iso(now.getTime());
-  const end = Date.parse(asOf);
-  const previousYear = new Date(end);
-  previousYear.setUTCFullYear(previousYear.getUTCFullYear() - 1);
-  const start = previousYear.getTime() + DAY;
-  const days = new Map<string, number>();
-  // Stay below GitHub's 100-node limit for daily commit groups in each repository.
-  for (let lo = start; lo <= end; lo += 92 * DAY) {
-    const hi = Math.min(lo + 91 * DAY, end);
-    const from = iso(lo) + "T00:00:00Z",
-      to = iso(hi) + "T23:59:59Z";
-    const { contributionsCollection: activity } = await query<{
-      contributionsCollection: Activity;
-    }>(token, calendarQuery, { from, to });
-    for (const week of activity.contributionCalendar.weeks) {
-      for (const { date } of week.contributionDays) {
-        if (date >= iso(lo) && date <= iso(hi)) days.set(date, 0);
-      }
-    }
-    if (activity.commitContributionsByRepository.length >= 100)
-      throw Error("Repository limit reached");
-    for (const { contributions } of activity.commitContributionsByRepository) {
-      if (contributions.pageInfo.hasNextPage)
-        throw Error("Incomplete commit history");
-      for (const { occurredAt, commitCount } of contributions.nodes) {
-        const date = occurredAt.slice(0, 10);
-        if (!days.has(date) || date < iso(lo) || date > iso(hi))
-          throw Error("Unexpected contribution date");
-        days.set(date, days.get(date)! + commitCount);
-      }
-    }
-  }
-  const counts = Array.from(
-    { length: (end - start) / DAY + 1 },
-    (_, i) => days.get(iso(start + i * DAY)) ?? -1,
-  );
+export async function collect(token: string): Promise<Snapshot> {
+  // Use GitHub's full profile calendar, including anonymized contributions.
+  const { contributionsCollection } = await query<{
+    contributionsCollection: { contributionCalendar: Calendar };
+  }>(token, calendarQuery, {});
+  const calendar = contributionsCollection.contributionCalendar;
+  const days = calendar.weeks.flatMap((week) => week.contributionDays);
+  const start = days[0]?.date;
+  if (
+    !start ||
+    days.some((day, i) => day.date !== iso(Date.parse(start) + i * DAY))
+  )
+    throw Error("Incomplete contribution calendar");
+  const counts = days.map((day) => day.contributionCount);
+  if (counts.reduce((sum, n) => sum + n, 0) !== calendar.totalContributions)
+    throw Error("Inconsistent contribution total");
   const repos: Repo[] = [];
   const sizes = new Map<string, number>();
   let cursor: string | null = null;
@@ -124,13 +103,14 @@ export async function collect(
       await query<{ repositories: Page }>(token, reposQuery, { cursor })
     ).repositories;
     for (const r of page.nodes) {
-      repos.push({
-        name: r.name,
-        description: r.description,
-        language: r.primaryLanguage?.name ?? null,
-        stars: r.stargazerCount,
-        updated: r.updatedAt,
-      });
+      if (projects.some((project) => project.repo === r.name)) {
+        repos.push({
+          name: r.name,
+          language: r.primaryLanguage?.name ?? null,
+          stars: r.stargazerCount,
+          updated: r.updatedAt,
+        });
+      }
       if (r.languages.pageInfo.hasNextPage)
         throw Error("Incomplete language data");
       for (const { node, size } of r.languages.edges)
@@ -140,17 +120,18 @@ export async function collect(
       throw Error("Missing cursor");
     cursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
   } while (cursor);
-  repos.sort(
-    (a, b) =>
-      b.stars - a.stars ||
-      b.updated.localeCompare(a.updated) ||
-      a.name.localeCompare(b.name),
-  );
   const languages = Array.from(sizes, ([name, bytes]) => ({
     name,
     bytes,
   })).sort((a, b) => b.bytes - a.bytes || a.name.localeCompare(b.name));
-  return { asOf, start: iso(start), counts, repos, languages };
+  return {
+    asOf: days[days.length - 1].date,
+    start,
+    counts,
+    levels: days.map((day) => levels.indexOf(day.contributionLevel)),
+    repos,
+    languages,
+  };
 }
 
 export async function update(file: string, fetchData: () => Promise<Snapshot>) {

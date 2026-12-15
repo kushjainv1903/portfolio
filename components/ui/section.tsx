@@ -2,9 +2,11 @@ import { sections } from "@/data/portfolio";
 type Id = (typeof sections)[number][0];
 export function Section({
   id,
+  action,
   children,
 }: {
   id: Id;
+  action?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   const index = sections.findIndex(([key]) => key === id);
@@ -20,6 +22,7 @@ export function Section({
           0{index}
         </span>
         <h2 id={id + "Title"}>{sections[index][1]}</h2>
+        {action}
       </div>
       {children}
     </section>

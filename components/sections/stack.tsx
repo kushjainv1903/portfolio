@@ -17,13 +17,12 @@ import {
   type SimpleIcon,
 } from "simple-icons";
 import {
-  BadgeCheck,
   ChartLine,
   Cloud,
   Database,
   type LucideIcon,
 } from "lucide-react";
-import { stack, built, copy, certifications } from "@/data/portfolio";
+import { stack, built, copy } from "@/data/portfolio";
 import { Section, Chips } from "@/components/ui/section";
 
 type Technology = (typeof stack)[number][2][number];
@@ -86,25 +85,6 @@ export function Stack() {
           </article>
         ))}
       </div>
-      <h3 className="mt-12 mb-6 text-2xl font-bold">{copy.certifications}</h3>
-      <ul className="grid gap-x-10 md:grid-cols-2">
-        {certifications.map(([issuer, title]) => (
-          <li
-            key={issuer}
-            className="flex items-center gap-4 border-t border-edge py-5"
-          >
-            <BadgeCheck
-              aria-hidden
-              size={25}
-              className="text-accent shrink-0"
-            />
-            <div>
-              <p className="label mb-1">{issuer}</p>
-              <p className="font-semibold">{title}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
       <div className="mt-8 flex items-center flex-wrap gap-4">
         <h3 className="label">{copy.built}</h3>
         <Chips items={built} />

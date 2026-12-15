@@ -10,6 +10,7 @@ const sample: Snapshot = {
   asOf: "2026-12-14",
   start: "2025-12-15",
   counts: Array(365).fill(0),
+  levels: Array(365).fill(0),
   repos: [],
   languages: [],
 };
@@ -28,6 +29,8 @@ test("Incomplete, stale and future data is rejected", () => {
   assert(!fresh(sample, now + 3 * DAY));
   assert(!fresh(sample, now - DAY));
   assert(!fresh({ ...sample, counts: [] }, now));
+  assert(!fresh({ ...sample, levels: [] }, now));
+  assert(!fresh({ ...sample, levels: Array(365).fill(1) }, now));
 });
 test("Failed or invalid refresh keeps previous bytes and unchanged writes are skipped", async () => {
   const dir = await mkdtemp(join(tmpdir(), "kush-test-"));
@@ -49,54 +52,52 @@ test("Failed or invalid refresh keeps previous bytes and unchanged writes are sk
     await rm(dir, { recursive: true, force: true });
   }
 });
-test("Only commits count, even on mixed activity days, with pagination and byte aggregation", async (t) => {
-  t.mock.method(
-    globalThis,
-    "fetch",
-    async (_url: string, options: RequestInit) => {
-      const { variables: v } = JSON.parse(String(options.body));
-      const pageInfo = { hasNextPage: false };
-      const days = [];
-      for (let d = Date.parse(v.from); d <= Date.parse(v.to); d += DAY)
-        days.push({ date: iso(d), contributionCount: 12 });
-      const user = v.from
-        ? {
-            contributionsCollection: {
-              contributionCalendar: { weeks: [{ contributionDays: days }] },
-              commitContributionsByRepository: [
-                {
-                  contributions: {
-                    pageInfo,
-                    nodes: [{ occurredAt: v.from, commitCount: 2 }],
-                  },
-                },
-              ],
-            },
-          }
-        : {
-            repositories: {
-              pageInfo: v.cursor
-                ? pageInfo
-                : { hasNextPage: true, endCursor: "next" },
-              nodes: [
-                {
-                  name: v.cursor ? "B" : "A",
-                  description: null,
-                  stargazerCount: v.cursor ? 3 : 1,
-                  updatedAt: sample.asOf,
-                  languages: {
-                    pageInfo,
-                    edges: [{ node: { name: "Python" }, size: 42 }],
-                  },
-                },
-              ],
-            },
-          };
-      return Response.json({ data: { user } });
-    },
-  );
-  const result = await collect("mock", new Date(sample.asOf));
-  assert.equal(stats(result).total, 8);
-  assert.equal(result.repos[0].name, "B");
+test("Profile counts and levels include all contributions across the full calendar", async (t) => {
+  const days = Array.from({ length: 367 }, (_, i) => ({
+    date: iso(Date.parse(sample.asOf) - (366 - i) * DAY),
+    contributionCount: i === 0 ? 12 : 0,
+    contributionLevel: i === 0 ? "FOURTH_QUARTILE" : "NONE",
+  }));
+  const calendar = {
+    totalContributions: 12,
+    weeks: [{ contributionDays: days }],
+  };
+  t.mock.method(globalThis, "fetch", async (_url: string, options: RequestInit) => {
+    const { query, variables } = JSON.parse(String(options.body));
+    if (query.includes("contributionsCollection")) {
+      assert.match(query, /contributionCount contributionLevel/);
+      return Response.json({
+        data: { user: { contributionsCollection: { contributionCalendar: calendar } } },
+      });
+    }
+    assert.match(query, /isFork:false/);
+    const repositories = {
+      pageInfo: variables.cursor
+        ? { hasNextPage: false }
+        : { hasNextPage: true, endCursor: "next" },
+      nodes: [
+        {
+          name: variables.cursor ? "PatchLog" : "Other",
+          stargazerCount: 1,
+          updatedAt: sample.asOf,
+          languages: {
+            pageInfo: { hasNextPage: false },
+            edges: [{ node: { name: "Python" }, size: 42 }],
+          },
+        },
+      ],
+    };
+    return Response.json({ data: { user: { repositories } } });
+  });
+  const result = await collect("mock");
+  assert(fresh(result, Date.parse(sample.asOf)));
+  assert.equal(stats(result).total, 12);
+  assert.equal(result.levels[0], 4);
+  assert.deepEqual(result.repos.map((r) => r.name), ["PatchLog"]);
   assert.equal(result.languages[0].bytes, 84);
+
+  calendar.totalContributions++;
+  await assert.rejects(collect("mock"), /Inconsistent contribution total/);
+  days.splice(42, 1);
+  await assert.rejects(collect("mock"), /Incomplete contribution calendar/);
 });

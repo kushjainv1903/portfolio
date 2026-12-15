@@ -1,4 +1,5 @@
 "use client";
+import type { CalendarProps } from "./activity-calendar";
 import { useState } from "react";
 import { activity as a } from "@/data/portfolio";
 import { DAY, iso, dateLabel } from "@/lib/github";
@@ -8,16 +9,11 @@ const monthFormatter = new Intl.DateTimeFormat("en-GB", {
 });
 const month = (isoDate: string) =>
   monthFormatter.format(new Date(isoDate)).slice(0, 3);
-export function Heatmap({
-  start,
-  counts,
-}: {
-  start: string;
-  counts: number[];
-}) {
+export function Heatmap({ start, counts, levels }: CalendarProps) {
   const [selected, select] = useState(counts.length - 1);
+  const [showDetail, setShowDetail] = useState(false);
   const first = Date.parse(start);
-  const offset = (new Date(first).getUTCDay() + 6) % 7;
+  const offset = new Date(first).getUTCDay();
   const columns = Math.ceil((counts.length + offset) / 7);
   const half = Math.ceil(columns / 2);
   const date = (i: number) => iso(first + i * DAY);
@@ -26,18 +22,10 @@ export function Heatmap({
     " · " +
     counts[i] +
     " " +
-    (counts[i] === 1 ? a.commit : a.commits);
-  const peak = Math.max(...counts, 1);
-  const value = (i: number) =>
-    counts[i] ? Math.ceil(4 * Math.sqrt(counts[i] / peak)) : 0;
+    (counts[i] === 1 ? a.contribution : a.contributions);
   return (
     <>
-      <div className="flex flex-wrap justify-between gap-3 mb-6">
-        <h3 className="font-semibold">{a.period}</h3>
-        <span className="text-accent tabular-nums text-sm">
-          {format(selected)}
-        </span>
-      </div>
+      <p id="heatHint" className="sr-only">{a.legend}</p>
       <div
         className="calendarGrid"
         role="slider"
@@ -48,7 +36,11 @@ export function Heatmap({
         aria-valuenow={selected}
         aria-valuetext={format(selected)}
         aria-describedby="heatHint"
+        onFocus={() => setShowDetail(true)}
+        onBlur={() => setShowDetail(false)}
+        onPointerLeave={() => setShowDetail(false)}
         onKeyDown={(e) => {
+          if (e.key === "Escape") setShowDetail(false);
           const moves: Record<string, number> = {
             ArrowDown: 1,
             ArrowUp: -1,
@@ -59,6 +51,7 @@ export function Heatmap({
           };
           if (Object.hasOwn(moves, e.key)) {
             e.preventDefault();
+            setShowDetail(true);
             select(
               Math.max(0, Math.min(counts.length - 1, selected + moves[e.key])),
             );
@@ -73,50 +66,70 @@ export function Heatmap({
               className="heatHalf"
               aria-hidden
               style={{
+                flex: size,
                 gridTemplateColumns: "repeat(" + size + ",minmax(0,1fr))",
               }}
             >
               {Array.from({ length: size }, (_, j) => {
-                const index = (j + col) * 7 - offset;
-                const label = month(date(index + 6));
-                const show = j < size - 2 && label !== month(date(index - 1));
+                // Label each month on its first Sunday. Leave room for three letters.
+                const index = Math.max(0, (j + col) * 7 - offset);
+                const label = month(date(index));
+                if (index === 0) {
+                  if (label !== month(date(14 - offset))) return null;
+                } else if (label === month(date(Math.max(0, index - 7)))) {
+                  return null;
+                }
                 return (
-                  <span className="month" key={j} style={{ gridColumn: j + 1 }}>
-                    {show ? label : null}
+                  <span
+                    className="month"
+                    key={j}
+                    style={{
+                      gridColumn: j + 1,
+                      justifySelf: j === size - 1 ? "end" : "start",
+                    }}
+                  >
+                    {label}
                   </span>
                 );
               })}
               {Array.from({ length: size * 7 }, (_, j) => {
                 const i = col * 7 + j - offset;
                 if (i < 0 || i >= counts.length) return null;
+                const active = showDetail && selected === i;
+                const column = Math.floor(j / 7);
+                const inspect = () => {
+                  select(i);
+                  setShowDetail(true);
+                };
                 return (
                   <span
                     key={i}
                     className="day"
                     style={{
                       gridRow: 2 + (j % 7),
-                      gridColumn: 1 + Math.floor(j / 7),
+                      gridColumn: 1 + column,
                     }}
-                    data-intensity={value(i)}
-                    data-active={selected === i}
-                    onPointerEnter={() => select(i)}
-                    onClick={() => select(i)}
-                  />
+                    data-intensity={levels[i]}
+                    data-active={active}
+                    onPointerEnter={inspect}
+                    onClick={inspect}
+                  >
+                    {active && (
+                      <span
+                        className="dayDetail"
+                        style={{
+                          left: `clamp(0px, ${((column + 0.5) / size) * 100}% - 105px, 100% - 210px)`,
+                        }}
+                      >
+                        {format(i)}
+                      </span>
+                    )}
+                  </span>
                 );
               })}
             </div>
           );
         })}
-      </div>
-      <div className="flex flex-wrap justify-between mt-5 items-center text-muted gap-3 text-xs">
-        <p id="heatHint">{a.legend}</p>
-        <div className="flex items-center gap-1.5">
-          {a.less}
-          {[0, 1, 2, 3, 4].map((v) => (
-            <span className="day w-3" key={v} data-intensity={v} />
-          ))}
-          {a.more}
-        </div>
       </div>
     </>
   );
