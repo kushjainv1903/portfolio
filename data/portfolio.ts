@@ -186,7 +186,7 @@ export const projects = [
       "A local dashboard keeps priorities, reproduction steps and fixes together.",
     role: "Developer",
     tags: ["MongoDB", "REST APIs", "Docker"],
-    live: "",
+    live: "https://patchlog-three.vercel.app/",
   },
   {
     repo: "AR-Tape-Measure-Android",
