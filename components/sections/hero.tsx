@@ -40,7 +40,6 @@ export function Hero() {
         </div>
         <h1 id="name">
           {owner.name}
-          <span>.</span>
         </h1>
         <p className="role">{owner.role}</p>
         <p className="pitch">{owner.pitch}</p>
