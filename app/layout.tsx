@@ -1,4 +1,6 @@
 import "@fontsource-variable/manrope/index.css";
+import "@fontsource-variable/space-grotesk/index.css";
+import "@fontsource-variable/geist-mono/index.css";
 import "./globals.css";
 import "./experience.css";
 import "./work.css";

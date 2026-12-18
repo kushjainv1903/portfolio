@@ -22,10 +22,10 @@ import {
   Database,
   type LucideIcon,
 } from "lucide-react";
-import { stack, built, copy } from "@/data/portfolio";
-import { Section, Chips } from "@/components/ui/section";
+import { stack, built, copy, stackIntro } from "@/data/portfolio";
+import { Section } from "@/components/ui/section";
 
-type Technology = (typeof stack)[number][2][number];
+type Technology = (typeof stack)[number][number];
 const icons: Record<Technology, SimpleIcon | LucideIcon> = {
   FastAPI: siFastapi,
   Pydantic: siPydantic,
@@ -50,14 +50,15 @@ const icons: Record<Technology, SimpleIcon | LucideIcon> = {
 function TechIcon({ name }: { name: Technology }) {
   const Icon = icons[name];
   if (!("path" in Icon))
-    return <Icon aria-hidden size={28} className="text-accent" />;
+    return <Icon aria-hidden size={28} className="techSymbol" />;
   return (
     <svg
       aria-hidden
       viewBox="0 0 24 24"
       width="28"
       height="28"
-      className="fill-accent"
+      style={{ color: "#" + Icon.hex }}
+      className="techSymbol fill-current"
     >
       <path d={Icon.path} />
     </svg>
@@ -66,29 +67,21 @@ function TechIcon({ name }: { name: Technology }) {
 export function Stack() {
   return (
     <Section id="stack">
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {stack.map(([title, detail, items]) => (
-          <article className="panel flex flex-col gap-4" key={title}>
-            <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>
-            <p className="text-muted mb-5">{detail}</p>
-            <ul className="grid grid-cols-3 mt-auto gap-1">
-              {items.map((name) => (
-                <li
-                  key={name}
-                  className="grid justify-items-center gap-2 text-center text-xs sm:text-sm"
-                >
-                  <TechIcon name={name} />
-                  {name}
-                </li>
-              ))}
-            </ul>
-          </article>
+      <p className="stackIntro">{stackIntro}</p>
+      <div className="techRows">
+        {stack.map((items) => (
+          <div key={items[0]} className="techTrack">
+            {[0, 1].map((copy) => (
+              <ul key={copy} aria-hidden={copy === 1}>
+                {items.map((name) => (
+                  <li key={name}><TechIcon name={name} />{name}</li>
+                ))}
+              </ul>
+            ))}
+          </div>
         ))}
       </div>
-      <div className="mt-8 flex items-center flex-wrap gap-4">
-        <h3 className="label">{copy.built}</h3>
-        <Chips items={built} />
-      </div>
+      <p className="built">{copy.built} {built.join(" · ")}</p>
     </Section>
   );
 }

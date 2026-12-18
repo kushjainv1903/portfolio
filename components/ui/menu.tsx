@@ -6,6 +6,7 @@ import { sections, copy } from "@/data/portfolio";
 
 export function Menu() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
   const [nav, animate] = useAnimate<HTMLElement>();
   const reduce = () =>
@@ -39,6 +40,12 @@ export function Menu() {
         aria-label={copy.menu}
         className="menuButton"
         onClick={() => {
+          const line = window.innerHeight * 0.4;
+          const current = sections.filter(([id]) =>
+            (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= line
+          ).at(-1);
+          setActive(window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+            ? "contact" : current?.[0] ?? "home");
           setOpen(true);
         }}
       >
@@ -82,13 +89,15 @@ export function Menu() {
             {sections.map(([id, title], i) => (
               <a
                 key={id}
+                aria-current={id === active ? "location" : undefined}
+                style={{ animationDelay: i * 35 + "ms" }}
                 href={"#" + id}
                 onClick={(e) => {
                   e.preventDefault();
                   jump(id);
                 }}
               >
-                <span className="label">0{i + 1}</span>
+                <span className="label">0{i}</span>
                 {title}
                 <ArrowUpRight size={18} className="ml-auto" />
               </a>

@@ -2,7 +2,7 @@ import { ArrowUpRight, CalendarDays, Flame, Trophy } from "lucide-react";
 import { activity as a, github, handle } from "@/data/portfolio";
 import { stats, dateLabel, type Snapshot } from "@/lib/github";
 import { Section } from "@/components/ui/section";
-import { ActivityCalendar } from "@/components/ui/activity-calendar";
+import { ActivityCalendar, ContributionTotal } from "@/components/ui/activity-calendar";
 import { GithubMark } from "@/components/ui/brand";
 import { Freshness } from "@/components/ui/freshness";
 
@@ -37,7 +37,7 @@ function Languages({ languages }: { languages: Snapshot["languages"] }) {
   return (
     <div className="panel languages">
       <h3 className="font-semibold">{a.languages}</h3>
-      <div className="flex h-2 overflow-hidden rounded-full my-4" aria-hidden>
+      <div className="languageBar flex h-2 overflow-hidden rounded-full my-4" aria-hidden>
         {items.map(({ name, share, background }) => (
           <span key={name} style={{ width: share + "%", background }} />
         ))}
@@ -83,7 +83,7 @@ function Content({ data }: { data: Snapshot }) {
         <ActivityCalendar counts={data.counts} levels={data.levels} start={data.start} />
         <div className="flex flex-wrap justify-between items-center gap-2 text-sm">
           <p>
-            <strong>{s.total.toLocaleString("en-US")}</strong>{" "}
+            <ContributionTotal total={s.total} />{" "}
             {s.total === 1 ? a.contribution : a.contributions} {a.period}
           </p>
           <div className="flex items-center gap-1 text-xs text-muted">

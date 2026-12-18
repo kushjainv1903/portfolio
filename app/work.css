@@ -1,64 +1,140 @@
 .project {
+  --tone: #bda3ff;
   display: grid;
-  gap: clamp(24px, 4vw, 64px);
+  grid-template-columns: 1fr 1.25fr;
+  gap: 7%;
   align-items: center;
 }
-.screen {
-  position: relative;
-  aspect-ratio: 1.35;
-  border-radius: 15px;
+.project + .project { border-top: 1px solid var(--color-edge); padding-top: 52px; margin-top: 52px; }
+.project:nth-child(2) { --tone: #84d6ff; }
+.project:nth-child(3) { --tone: #69dfc6; }
+.project .label { color: var(--tone); font-size: .7rem; }
+.project h3 {
+  font-size: clamp(1.85rem, 3.2vw, 2.9rem);
+  line-height: 1.07;
+  letter-spacing: -.055em;
+  font-weight: 550;
+  margin: 14px 0 18px;
+  text-wrap: balance;
+}
+.projectStory { font-size: 1rem; }
+.tags { font: .8rem/1.6 var(--font-mono); margin-top: 18px; white-space: pre-wrap; }
+.repoMeta { margin-top: 10px; font-size: .79rem; }
+.repoMeta .rounded-full { background: var(--tone); }
+.projectCopy > div:last-child { margin-top: 19px; align-items: center; gap: 22px; }
+.project .btn { min-height: 40px; font-size: .85rem; padding-inline: 16px; }
+.codeLink { gap: 9px; min-height: 42px; font-weight: 600; font-size: .9rem; }
+.showcase {
+  container-type: inline-size;
   overflow: hidden;
-  background: radial-gradient(
-    ellipse at 60% 90%,
-    #59329b,
-    #251742 70%,
-    #191527
-  );
+  border-radius: 12px;
+  border: 1px solid var(--color-edge);
+  background: #101114;
 }
-.screen img {
-  padding: 6%;
-  filter: drop-shadow(0 14px 22px #03030780);
-}
-.project:nth-child(2) .screen {
-  background: radial-gradient(ellipse at 30% 30%, #2d5374, #141927);
-}
-.project:nth-child(3) .screen {
-  background: radial-gradient(ellipse at 60% 80%, #74406b, #23192d);
-}
-.project:nth-child(3) img {
-  padding: 3%;
-}
-.project .btn {
-  min-height: 44px;
-  padding: 0 16px;
-  font-size: 0.875rem;
-}
-.demo[open] {
+.demoBar, .demoBar button, .ticket button, .ticketTitle, .flow, .ticket ol, .measure label {
   display: flex;
+  align-items: center;
 }
-.demo input {
-  display: block;
-  width: 100%;
-  margin: 16px 0;
-  accent-color: #ae83ff;
+.demoBar {
+  justify-content: space-between;
+  padding: 6px 17px;
+  border-bottom: 1px solid var(--color-edge);
+  color: var(--color-muted);
+  font: .72rem var(--font-mono);
 }
-.demo output {
-  display: block;
-  font-weight: 700;
-  font-size: 1.6rem;
-  color: var(--color-accent);
-  margin: 16px 0;
+.demoBar button, .ticket button {
+  gap: 7px;
+  color: #faf9ff;
+  font: 600 .8rem var(--font-sans);
+  min-height: 38px;
 }
-@media (min-width: 800px) {
-  .project {
-    grid-template-columns: 1fr 1fr;
-  }
-  .project:nth-child(even) .screen {
-    order: 2;
-  }
-  .screen {
-    min-height: 340px;
-    height: 100%;
-    aspect-ratio: auto;
-  }
+.demoBar button:hover { color: var(--tone); }
+.demoBody, .screen {
+  position: relative;
+  height: clamp(235px, 49cqi, 325px);
+  background:
+    radial-gradient(1px 1px at 1px 1px, #ffffff1a, transparent) 0 0 / 16px 16px,
+    radial-gradient(ellipse at 50% 50%, color-mix(in srgb,var(--tone) 9%,transparent), transparent 78%);
+}
+.screen img { padding: 12px; }
+.demoBody:not([hidden]) { display: grid; place-items: center; }
+.screen, .demoBody > div, .suggestion strong { animation: rise .3s ease-out; }
+.demoBody > div { width: 82%; }
+.flow { margin-bottom: 7cqi; min-height: 21cqi; }
+.gauge { width: 25%; position: relative; display: grid; place-items: center; }
+.gauge svg { width: 100%; color: var(--tone); transform: rotate(-90deg); }
+.gauge strong { position: absolute; font: 550 5cqi var(--font-display); }
+.signal {
+  height: 1px;
+  flex: 1;
+  background: #bda3ff66;
+  position: relative;
+}
+.signal::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  background: var(--tone);
+  border-radius: 50%;
+  box-shadow: 0 0 9px var(--tone);
+  animation: pulseAlong 2.3s linear infinite;
+}
+@keyframes pulseAlong { from { left: 0; } to { left: 96%; } }
+.suggestion { width: 54%; padding: 3cqi; border: 1px solid #bda3ff55; background: #1c1927; border-radius: 9px; }
+.suggestion small { display: block; color: var(--tone); font: clamp(.67rem, 2cqi, .8rem) var(--font-mono); }
+.suggestion strong { display: block; margin-top: 6px; font: 500 clamp(.95rem, 3.25cqi, 1.45rem) var(--font-display); letter-spacing: -.04em; }
+.demoBody label { font-size: .82rem; color: #dbdbe2; }
+.demoBody input { display: block; width: 100%; height: 26px; margin-top: 4px; accent-color: var(--tone); cursor: pointer; }
+.ticketTitle { gap: 12px; font: 500 clamp(.96rem, 3.65cqi,1.4rem) var(--font-display); letter-spacing: -.035em; }
+.ticketTitle span { color: var(--tone); font: .8em var(--font-mono); }
+.ticket ol { margin: 5cqi 0; gap: 8px; }
+.ticket li {
+  display: grid;
+  justify-items: center;
+  flex: 1;
+  gap: 8px;
+  padding: 15px 0;
+  font-size: clamp(.69rem, 2.4cqi, .88rem);
+  background: #101217;
+  color: var(--color-muted);
+  border: 1px solid var(--color-edge);
+  border-radius: 8px;
+  transition: background-color .32s, transform .32s, border-color .32s;
+}
+.ticket li svg { width: 18px; }
+.ticket li[data-done=true] { color: #86dfc7; }
+.ticket li[aria-current] {
+  color: var(--tone);
+  border-color: var(--tone);
+  background: #152936;
+  transform: translateY(-4px);
+}
+.ticket button { background: #a9e3ff; color: #08131a; border-radius: 6px; padding: 0 14px; margin-left: auto; }
+.ticket button:hover { background: #d6f6ff; }
+.measure { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; color: var(--tone); }
+.measure > div { align-self: center; text-align: center; }
+.measure svg { width: 100%; max-height: 185px; }
+.measure output { font: 500 clamp(1.1rem,4cqi,1.55rem) var(--font-display); letter-spacing: -.04em; }
+.measure fieldset { min-width: 0; align-self: center; }
+.measure label { flex-wrap: wrap; justify-content: space-between; }
+.measure label + label { margin-top: 10px; }
+.measure label span { color: var(--tone); font: .75rem var(--font-mono); }
+@container (max-width: 430px) {
+  .demoBody > div { width: 90%; }
+  .demoBar { padding-inline: 10px; font-size: .66rem; }
+  .demoBar button { font-size: .75rem; }
+  .gauge { width: 30%; }
+  .suggestion { width: 58%; }
+  .flow { min-height: 112px; }
+  .measure { gap: 5%; }
+  .measure label { font-size: .75rem; }
+  .ticket ol { gap: 4px; }
+}
+@media (max-width: 900px) {
+  .project { grid-template-columns: 1fr; gap: 22px; }
+  .project + .project { margin-top: 38px; padding-top: 38px; }
+  .project h3 { margin: 10px 0; }
+  .projectCopy > div:last-child { margin-top: 10px; }
 }

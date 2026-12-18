@@ -12,41 +12,11 @@ export const owner = {
   role: "AI/ML & Python Backend Developer",
 
   availability: "Open to opportunities",
-  
-  pitch:
-    "Building intelligent systems through machine learning, generative AI, and backend engineering.",
-  
-  bio:
-    "I’m Kush, a developer passionate about Artificial Intelligence, software engineering, and solving real-world problems through technology. I enjoy building intelligent applications, exploring emerging technologies, and transforming ideas into practical software solutions.",
-  
-  focus:
-    "Currently exploring agentic AI, LLM-powered applications, intelligent automation, and end-to-end machine learning systems, with a focus on model integration, backend architecture, and MLOps.",
-  
-  interests: [
-    "Artificial Intelligence & Machine Learning",
-    "Generative AI & LLMs",
-    "Agentic AI",
-    "Data Analysis & Data Engineering",
-    "Deep Learning",
-    "Intelligent Automation",
-    "MLOps",
-    "Backend Engineering",
-    "Open Source"
-  ],
-  
-  skills: [
-    "Python",
-    "C++",
-    "SQL",
-    "TensorFlow",
-    "Keras",
-    "scikit-learn",
-    "Data Visualisation",
-    "FastAPI",
-    "REST APIs",
-    "Docker",
-    "Git & GitHub"
-  ],
+
+  pitch: "I build machine learning applications and the Python APIs that power them.",
+  bio: "I’m Kush. I like building tools that help people decide what to do next.",
+  focus: "Take my study planner. A score tells you how you did on a practice test, but what should you study tomorrow? I built a Python API that ranks topics, explains its choices and has 133 unit and integration tests.",
+  interests: ["AI agents", "LLM applications", "MLOps"],
   socials: {
     GitHub: github,
     LinkedIn: "https://www.linkedin.com/in/kush-jain-98bb65297",
@@ -58,7 +28,7 @@ export const booking = "https://cal.com/" + owner.cal;
 export const sections = [
   ["home", "Home"],
   ["about", "About me"],
-  ["projects", "Featured projects"],
+  ["projects", "Selected work"],
   ["stack", "Tech stack"],
   ["github", "GitHub activity"],
   ["book", "Book a call"],
@@ -73,46 +43,18 @@ export const copy = {
   email: "Email",
   github: "GitHub",
   scroll: "Scroll to explore",
+  work: "View projects",
   pause: "Pause motion",
   play: "Resume motion",
-  interests: "Interests",
-  skills: "Core skills",
+  interests: "Currently exploring",
   built: "This site was built with",
   top: "Back to top",
 };
 export const stack = [
-  [
-    "Python backend",
-    "My study plan API uses FastAPI and Pydantic. I check its behavior with 133 unit and integration tests.",
-    ["FastAPI", "Pydantic", "Pytest"],
-  ],
-  [
-    "Machine learning",
-    "I used TF-IDF and scikit-learn to turn email text into features for a phishing classifier.",
-    ["scikit-learn", "TensorFlow", "Keras"],
-  ],
-  [
-    "Data analysis",
-    "I clean tabular data, compare trends and plot results to see where a model makes mistakes.",
-    ["pandas", "NumPy", "Matplotlib"],
-  ],
-  [
-    "Cloud & DevOps",
-    "I package APIs with Docker and track changes in Git.",
-    ["AWS", "Docker", "Git"],
-  ],
-  [
-    "Databases",
-    "I studied SQL and relational databases in coursework and used MongoDB to store bug reports in PatchLog.",
-    ["SQL", "MySQL", "MongoDB"],
-  ],
-  [
-    "Languages",
-    "I use Python for APIs and model training, and C and C++ for data structures and algorithms.",
-    ["Python", "C", "C++"],
-  ],
+  ["Python", "FastAPI", "Pydantic", "Pytest", "Docker", "AWS", "Git", "MySQL", "MongoDB"],
+  ["TensorFlow", "Keras", "scikit-learn", "pandas", "NumPy", "Matplotlib", "SQL", "C", "C++"],
 ] as const;
-
+export const stackIntro = "I train models with scikit-learn and TensorFlow, serve predictions with FastAPI and package services with Docker.";
 export const built = [
   "Next.js 15",
   "TypeScript",
@@ -142,23 +84,26 @@ export const activity = {
 export const demos = {
   code: "Code",
   live: "Live",
-  preview: "Live preview",
-  close: "Close preview",
-  role: "Role",
-  note: "Interactive example running in this browser.",
-  accuracy: "Topic accuracy with zero failed attempts",
+  preview: "Try demo",
+  screenshot: "Screenshot",
+  note: "Interactive example",
+  accuracy: "Topic accuracy",
+  mastery: "Topic mastery",
+  steps: ["Review the basics", "Practise this topic", "Try mixed questions", "Try a challenge", "Move to the next topic"],
   tiers: ["Critical", "Weak", "Moderate", "Strong", "Mastered"],
-  ticket: "Example bug · Save button stays disabled",
+  ticket: "Save button stays disabled",
   states: ["Open", "In progress", "Resolved"],
   advance: ["Start work", "Resolve", "Reopen"],
   axes: ["Width", "Height", "Depth"],
   unit: "cm",
   distance: "Distance between two points",
-  ar: "Simulate moving the second anchor in 3D space.",
+  ar: "Adjust the second point",
+  status: "Issue status",
 };
 export const calendar = {
   link: "Open Cal.com",
-  description: "Choose a time to talk about a project or an opportunity.",
+  description: "Have a project in mind?",
+  hide: "Close calendar",
   loading: "Loading available times…",
   failed: "The calendar is taking a while. You can book directly on Cal.com.",
   title: "Kush Jain’s booking calendar",
@@ -183,7 +128,7 @@ export const projects = [
     alt: "PatchLog dashboard in dark mode with filters and an issue list",
     problem: "Bug reports get scattered across notes and chats.",
     impact:
-      "A local dashboard keeps priorities, reproduction steps and fixes together.",
+      "PatchLog keeps priorities, reproduction steps and fixes together in one issue tracker.",
     role: "Developer",
     tags: ["MongoDB", "REST APIs", "Docker"],
     live: "https://patchlog-three.vercel.app/",

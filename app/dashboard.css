@@ -1,12 +1,8 @@
-#github {
-  padding-block: clamp(56px, 6vw, 90px);
-}
 #github .heading {
   flex-wrap: wrap;
   margin-bottom: 28px;
 }
 #github h2 {
-  font-size: clamp(1.8rem, 3.4vw, 3rem);
   margin-right: auto;
 }
 .githubGrid {
@@ -16,7 +12,7 @@
 }
 .githubGrid .panel {
   padding: clamp(14px, 2vw, 24px);
-  border-radius: 16px;
+  border-radius: 12px;
 }
 .contributions {
   min-width: 0;
@@ -124,13 +120,7 @@
     grid-template-columns: minmax(0, 2.65fr) minmax(270px, 1fr);
   }
 }
-@media (max-width: 1119px) {
-  #github .heading,
-  .githubGrid {
-    max-width: 890px;
-    margin-inline: auto;
-  }
-}
+
 @container (max-width: 610px) {
   .streaks > div {
     flex-direction: column;

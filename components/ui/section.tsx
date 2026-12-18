@@ -28,14 +28,3 @@ export function Section({
     </section>
   );
 }
-export function Chips({ items }: { items: readonly string[] }) {
-  return (
-    <ul className="flex flex-wrap gap-2">
-      {items.map((item) => (
-        <li className="chip" key={item}>
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
