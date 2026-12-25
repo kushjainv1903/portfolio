@@ -8,7 +8,7 @@ export const owner = {
   cal: "kush-jain-xpzmyf",
   // TODO(owner) Confirm the shared resume opens publicly and points to the current PDF.
   resume:
-    "https://drive.google.com/file/d/1FVb4j5cexMBiuKFYNg3adzIUQxdr_0bG/view?usp=sharing",
+    "https://drive.google.com/file/d/1KgForON5E2ZMjHMyUVNJa4foIePm459M/view?usp=sharing",
   role: "AI/ML & Python Backend Developer",
 
   availability: "Open to opportunities",
